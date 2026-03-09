@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Solar Panel AR Simulator</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="margin: 0; overflow: hidden;">
+
+  <!-- AR Scene -->
+  <a-scene
+    embedded
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+    renderer="logarithmicDepthBuffer: true; antialias: true;"
+    vr-mode-ui="enabled: false"
+  >
+    <a-marker preset="hiro" id="hiro-marker">
+      <!-- Solar Panel Group -->
+      <a-entity id="panel-group" position="0 0 0">
+        <!-- Panel Stand / Base -->
+        <a-box
+          position="0 0.02 0"
+          width="0.08"
+          height="0.04"
+          depth="0.08"
+          color="#555"
+        ></a-box>
+        <!-- Panel Mount Pole -->
+        <a-cylinder
+          position="0 0.15 0"
+          radius="0.015"
+          height="0.26"
+          color="#777"
+        ></a-cylinder>
+
+        <!-- Rotatable Panel Assembly -->
+        <a-entity id="panel-pivot" position="0 0.3 0">
+          <!-- Solar Panel Surface -->
+          <a-box
+            id="solar-panel"
+            position="0 0 0"
+            width="0.6"
+            height="0.02"
+            depth="0.4"
+            color="#1a3a5c"
+          ></a-box>
+          <!-- Panel grid lines for realism -->
+          <a-entity id="panel-grid">
+            <a-box position="-0.15 0.011 0" width="0.005" height="0.001" depth="0.38" color="#2a5a8c"></a-box>
+            <a-box position="0 0.011 0" width="0.005" height="0.001" depth="0.38" color="#2a5a8c"></a-box>
+            <a-box position="0.15 0.011 0" width="0.005" height="0.001" depth="0.38" color="#2a5a8c"></a-box>
+            <a-box position="0 0.011 -0.1" width="0.58" height="0.001" depth="0.005" color="#2a5a8c"></a-box>
+            <a-box position="0 0.011 0.1" width="0.58" height="0.001" depth="0.005" color="#2a5a8c"></a-box>
+          </a-entity>
+          <!-- Panel Frame -->
+          <a-box position="0 0 0.2" width="0.62" height="0.03" depth="0.02" color="#888"></a-box>
+          <a-box position="0 0 -0.2" width="0.62" height="0.03" depth="0.02" color="#888"></a-box>
+          <a-box position="0.3 0 0" width="0.02" height="0.03" depth="0.42" color="#888"></a-box>
+          <a-box position="-0.3 0 0" width="0.02" height="0.03" depth="0.42" color="#888"></a-box>
+
+          <!-- Panel Normal Arrow (green) -->
+          <a-entity id="normal-arrow" position="0 0.02 0">
+            <!-- Arrow shaft -->
+            <a-cylinder
+              position="0 0.15 0"
+              radius="0.008"
+              height="0.3"
+              color="#00ff88"
+            ></a-cylinder>
+            <!-- Arrow head -->
+            <a-cone
+              position="0 0.32 0"
+              radius-bottom="0.025"
+              radius-top="0"
+              height="0.06"
+              color="#00ff88"
+            ></a-cone>
+          </a-entity>
+
+          <!-- Normal Label -->
+          <a-text
+            id="normal-label"
+            value="Panel Normal"
+            position="0.15 0.38 0"
+            scale="0.3 0.3 0.3"
+            color="#00ff88"
+            align="left"
+            side="double"
+          ></a-text>
+        </a-entity>
+      </a-entity>
+
+      <!-- Sun Arrow Group -->
+      <a-entity id="sun-group" position="0 0.3 0">
+        <a-entity id="sun-arrow">
+          <!-- Arrow shaft -->
+          <a-cylinder
+            id="sun-shaft"
+            position="0 0.25 0"
+            radius="0.008"
+            height="0.5"
+            color="#ffaa00"
+          ></a-cylinder>
+          <!-- Arrow head (pointing down toward panel) -->
+          <a-cone
+            id="sun-head"
+            position="0 -0.02 0"
+            radius-bottom="0.025"
+            radius-top="0"
+            height="0.06"
+            color="#ffaa00"
+            rotation="180 0 0"
+          ></a-cone>
+          <!-- Sun sphere at end -->
+          <a-sphere
+            id="sun-sphere"
+            position="0 0.52 0"
+            radius="0.04"
+            color="#ffdd00"
+            material="emissive: #ffdd00; emissiveIntensity: 0.5"
+          ></a-sphere>
+          <!-- Sun Label -->
+          <a-text
+            id="sun-label"
+            value="Sun Direction"
+            position="0.1 0.52 0"
+            scale="0.25 0.25 0.25"
+            color="#ffaa00"
+            align="left"
+            side="double"
+          ></a-text>
+        </a-entity>
+      </a-entity>
+
+      <!-- Angle Arc Visualization -->
+      <a-entity id="angle-arc" position="0 0.3 0"></a-entity>
+
+      <!-- Angle Label -->
+      <a-text
+        id="angle-label"
+        value="θ = 0°"
+        position="0.25 0.6 0"
+        scale="0.35 0.35 0.35"
+        color="#ffffff"
+        align="center"
+        side="double"
+      ></a-text>
+
+      <!-- Power Label -->
+      <a-text
+        id="power-label"
+        value="Power = 100%"
+        position="-0.25 0.6 0"
+        scale="0.35 0.35 0.35"
+        color="#00ff00"
+        align="center"
+        side="double"
+      ></a-text>
+
+      <!-- Ambient light -->
+      <a-light type="ambient" color="#fff" intensity="0.6"></a-light>
+      <a-light type="directional" id="scene-light" color="#ffe8b0" intensity="0.8" position="1 2 1"></a-light>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- UI Overlay -->
+  <div id="ui-overlay">
+    <div id="ui-header">
+      <h1>Solar Panel AR Simulator</h1>
+      <button id="toggle-controls" aria-label="Toggle controls">&#9660;</button>
+    </div>
+
+    <div id="controls" class="controls-visible">
+      <!-- Info Display -->
+      <div id="info-display">
+        <div class="info-item">
+          <span class="info-label">Angle (θ)</span>
+          <span id="info-angle" class="info-value">0.0°</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">cos(θ)</span>
+          <span id="info-cosine" class="info-value">1.000</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Power</span>
+          <span id="info-power" class="info-value">100%</span>
+        </div>
+      </div>
+
+      <!-- Power Meter Bar -->
+      <div id="power-meter-container">
+        <div id="power-meter-bar">
+          <div id="power-meter-fill"></div>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="slider-group">
+        <div class="slider-row">
+          <label for="panel-tilt">Panel Tilt</label>
+          <input type="range" id="panel-tilt" min="0" max="90" value="30" step="1">
+          <span id="panel-tilt-val" class="slider-val">30°</span>
+        </div>
+        <div class="slider-row">
+          <label for="panel-azimuth">Panel Azimuth</label>
+          <input type="range" id="panel-azimuth" min="0" max="360" value="0" step="1">
+          <span id="panel-azimuth-val" class="slider-val">0°</span>
+        </div>
+        <div class="slider-row">
+          <label for="sun-elevation">Sun Elevation</label>
+          <input type="range" id="sun-elevation" min="0" max="90" value="45" step="1">
+          <span id="sun-elevation-val" class="slider-val">45°</span>
+        </div>
+        <div class="slider-row">
+          <label for="sun-azimuth">Sun Azimuth</label>
+          <input type="range" id="sun-azimuth" min="0" max="360" value="0" step="1">
+          <span id="sun-azimuth-val" class="slider-val">0°</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="action-buttons">
+        <button id="btn-optimal" title="Find optimal panel angle">Find Optimal</button>
+        <button id="btn-animate" title="Animate sun across sky">Animate Sun</button>
+        <button id="btn-reset" title="Reset to defaults">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

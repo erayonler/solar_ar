@@ -1,0 +1,282 @@
+/* ===== UI Overlay ===== */
+#ui-overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  pointer-events: none;
+}
+
+#ui-overlay * {
+  pointer-events: auto;
+}
+
+#ui-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#ui-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+#toggle-controls {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#toggle-controls:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Controls Panel ===== */
+#controls {
+  background: rgba(10, 15, 30, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 16px 16px;
+  max-height: 400px;
+  overflow-y: auto;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+}
+
+#controls.controls-hidden {
+  max-height: 0;
+  padding: 0 16px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+#controls.controls-visible {
+  opacity: 1;
+}
+
+/* ===== Info Display ===== */
+#info-display {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 8px 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.info-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+}
+
+.info-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Power Meter ===== */
+#power-meter-container {
+  margin-bottom: 12px;
+}
+
+#power-meter-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#power-meter-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00e676, #00e676);
+  border-radius: 4px;
+  transition: width 0.15s ease, background 0.3s ease;
+}
+
+/* ===== Slider Group ===== */
+.slider-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slider-row label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-val {
+  font-size: 11px;
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Range Slider Styling ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4fc3f7;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(79, 195, 247, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4fc3f7;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(79, 195, 247, 0.5);
+}
+
+/* Sun sliders get orange thumbs */
+#sun-elevation::-webkit-slider-thumb,
+#sun-azimuth::-webkit-slider-thumb {
+  background: #ffaa00;
+  box-shadow: 0 0 6px rgba(255, 170, 0, 0.5);
+}
+
+#sun-elevation::-moz-range-thumb,
+#sun-azimuth::-moz-range-thumb {
+  background: #ffaa00;
+  box-shadow: 0 0 6px rgba(255, 170, 0, 0.5);
+}
+
+/* ===== Action Buttons ===== */
+#action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#action-buttons button {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+#action-buttons button:active {
+  transform: scale(0.96);
+}
+
+#btn-optimal {
+  background: linear-gradient(135deg, #00e676, #00c853);
+  color: #0a1e0a;
+}
+
+#btn-animate {
+  background: linear-gradient(135deg, #ffaa00, #ff8f00);
+  color: #1a0e00;
+}
+
+#btn-animate.active {
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+  color: #fff;
+}
+
+#btn-reset {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+#btn-reset:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  .slider-group {
+    grid-template-columns: 1fr;
+  }
+
+  #info-display {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .info-value {
+    font-size: 16px;
+  }
+
+  .info-item {
+    padding: 6px 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  #ui-overlay {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 500px;
+    bottom: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  #ui-header {
+    border-radius: 12px 12px 0 0;
+  }
+}
